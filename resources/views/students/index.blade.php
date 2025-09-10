@@ -11,7 +11,18 @@
     <input type="text" name="search" class="form-control " value="{{request('search')}}" >
     <button type="submit" class="btn btn-primary">Filter</button>
 </form>
-
+@if(!request('search'))
+    <div class="mb-3">
+        <a href="{{ route('students.index', ['page' => 1]) }}" 
+           class="btn btn-{{ (isset($page) && $page == 1) ? 'primary' : 'secondary' }}">2014 - 2017</a>
+        <a href="{{ route('students.index', ['page' => 2]) }}" 
+           class="btn btn-{{ (isset($page) && $page == 2) ? 'primary' : 'secondary' }}">2011 - 2013</a>
+        <a href="{{ route('students.index', ['page' => 3]) }}" 
+           class="btn btn-{{ (isset($page) && $page == 3) ? 'primary' : 'secondary' }}">2008 - 2010</a>
+        <a href="{{ route('students.index', ['page' => 4]) }}" 
+           class="btn btn-{{ (isset($page) && $page == 4) ? 'primary' : 'secondary' }}">≤ 2007</a>
+    </div>
+@endif
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
@@ -24,6 +35,7 @@
                 <th>Nom</th>
                 <th>Prénom</th>
                 <th>Date de naissance</th>
+                <th>Age</th>
                 <th>Guardian</th>
                 <th>Téléphone</th>
                   <th>Image</th>
@@ -32,7 +44,7 @@
                 <th>Actions</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody> 
           @if($students->count() > 0)
     @foreach($students as $student)
         <tr>
@@ -40,6 +52,8 @@
             <td>{{ $student->last_name }}</td>
             <td>{{ $student->first_name }}</td>
             <td>{{ $student->birth_date ? $student->birth_date->format('d/m/Y') : '-' }}</td>
+            <td>{{ $student->age ? $student->age . ' ans' : '-' }}</td>
+
             <td>{{ $student->guardian_name ?? '-' }}</td>
             <td>{{ $student->phone ?? '-' }}</td>
             <td>     @if($student->image)
@@ -66,8 +80,7 @@
 
         </tbody>
     </table>
-    <div class="d-flex justify-content-center">
-       {{ $students->links('pagination::bootstrap-5') }}
-</div>
+    
+
 
 @endsection

@@ -9,7 +9,7 @@ class Payment extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
+    protected $fillable = ['admin_id',
         'student_id',
         'amount',
         'payment_date',
@@ -20,4 +20,9 @@ class Payment extends Model
     public function student(){
         return $this->belongsTo(Student::class);
     }
+
+    public function admin() {
+    return $this->belongsTo(User::class,'admin_id');
+}
+
 }

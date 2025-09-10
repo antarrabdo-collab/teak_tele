@@ -29,7 +29,7 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
+    protected $redirectTo = '/students';
 
     /**
      * Create a new controller instance.
@@ -64,21 +64,14 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        $userCount=User::count();
+      
 
-        if($userCount===0){
-            $role='admin';
-        }else{
-            Redirect::to('/login')->withErrors([
-                'email'=>'🚫 التسجيل غير متاح. عندك حساب Admin فقط، استعمل تسجيل الدخول'
-            ])->throwResponse();
-            
-        }
+       
         return User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
-            'role'=>$role,
+           
         ]);
     }
 }

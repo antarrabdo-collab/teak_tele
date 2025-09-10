@@ -22,7 +22,7 @@
     padding-top: 70px; /* Ajuster selon la hauteur de ta navbar */
 }
     </style>
-    <div id="app" style="background-image: url('/images/taekwondo.jpg'); background-size: cover; background-position: center; height: 810px;">
+<div id="app" style="background-image: url('{{ asset('images/taekwondo.jpg') }}'); background-size: cover; background-position: center; height: 810px;">
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm fixed-top">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">

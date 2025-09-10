@@ -54,7 +54,9 @@ Route::middleware('auth')->group(function(){
 
     Route::delete('/payments/{id}',[PaymentController::class,'destroy'])->name('payments.destroy');
 
+    Route::get('/payments/{id}/edit',[PaymentController::class,'edit'])->name('payments.edit');
 
+Route::put('/payments/{id}',[PaymentController::class,'update'])->name('payments.update');
 
 
 

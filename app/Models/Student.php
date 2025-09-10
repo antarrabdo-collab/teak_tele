@@ -4,19 +4,22 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class Student extends Model
 {
     use HasFactory;
 
-    protected $fillable=['first_name',
+    protected $fillable=['admin_id',
+      'first_name',
                           'last_name',
                           'birth_date',
                            'guardian_name',
                           'phone',
                           'status',
                           'belt',
-                          'image'
+                          'image',
+                          'age'
                             ];
 
   protected $casts=[
@@ -27,4 +30,15 @@ class Student extends Model
   public function payments(){
     return $this->hasMany(Payment::class);
   }
+
+  public function admin() {
+    return $this->belongsTo(User::class, 'admin_id');
+}
+
+public function getAgeAttribute()
+    {
+        return $this->birth_date 
+            ? Carbon::parse($this->birth_date)->age 
+            : null;
+    }
 }
